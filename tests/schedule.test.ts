@@ -17,14 +17,16 @@ describe("schedule parity with the live channel (posts 1-60)", () => {
 });
 
 test("dry due window is 30-90 min ahead, like the live scripts/due.ts", () => {
-  expect(dueSlots(Date.parse("2026-11-30T01:00:00Z"))).toEqual([{ n: 55, date: "2026-11-30", slot: 0, publishAt: "2026-11-30T01:45:00.000Z" }]);
+  const firstPost = golden.posts.find((post) => post.date === "2026-11-30" && post.slot === 0)!.n;
+  expect(dueSlots(Date.parse("2026-11-30T01:00:00Z"))).toEqual([{ n: firstPost, date: "2026-11-30", slot: 0, publishAt: "2026-11-30T01:45:00.000Z" }]);
   expect(dueSlots(Date.parse("2026-11-30T02:00:00Z"))).toEqual([]);
   expect(dueSlots(Date.parse("2026-11-11T01:00:00Z"))).toEqual([]);
 });
 
 test("live due window starts 150 min ahead and ends 210 min ahead", () => {
+  const secondPost = golden.posts.find((post) => post.date === "2026-11-30" && post.slot === 1)!.n;
   expect(dueSlots(Date.parse("2026-11-30T05:00:00Z"), 1, 150)).toEqual([
-    { n: 56, date: "2026-11-30", slot: 1, publishAt: "2026-11-30T07:45:00.000Z" },
+    { n: secondPost, date: "2026-11-30", slot: 1, publishAt: "2026-11-30T07:45:00.000Z" },
   ]);
   expect(dueSlots(Date.parse("2026-11-30T03:00:00Z"), 1, 150)).toEqual([]);
 });

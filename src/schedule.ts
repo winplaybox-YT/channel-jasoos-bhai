@@ -1,5 +1,5 @@
 /** Slot maths, copied from Winplaybox/Remotion channels/channels.ts (daily channels only). Post n is fixed forever. */
-export const START_DATE = "2026-11-12";
+export const START_DATE = "2026-11-13";
 export const SLOTS = ["07:15", "13:15", "20:15"] as const;
 
 const addDays = (date: string, k: number) => new Date(Date.parse(`${date}T00:00:00Z`) + k * 86_400_000).toISOString().slice(0, 10);
