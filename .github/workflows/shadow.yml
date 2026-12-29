@@ -55,6 +55,7 @@ jobs:
           LIVE_BUNDLE: ${{ runner.temp }}/live-bundle
           OUR_BUNDLE: ${{ runner.temp }}/bundle
           DATE: ${{ inputs.date }}
+          START_LIAR_LINEUP: "2026-11-13"
         run: |
           git fetch -q origin +refs/heads/shadow:refs/remotes/origin/shadow && git show origin/shadow:shadow.json > shadow.json || echo '{}' > shadow.json
           npx tsx scripts/shadow.ts ${DATE:+--date "$DATE"} --history shadow.json || echo "failed=1" >> "$GITHUB_OUTPUT"

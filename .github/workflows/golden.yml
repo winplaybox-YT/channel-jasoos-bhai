@@ -36,3 +36,5 @@ jobs:
           npm install --no-save --no-audit --no-fund --silent "${{ steps.core.outputs.tarball }}" "$STYLE_TGZ"
           npx video-core-assets public >/dev/null
       - run: ./scripts/golden.sh
+        env:
+          START_LIAR_LINEUP: "2026-11-13"
